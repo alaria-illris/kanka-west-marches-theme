@@ -1,0 +1,55 @@
+/*
+//==================================================\\
+//              OpenDyslexic fonts only             \\
+// Paste over the old style. The calendar tweaks    \\
+// now live in westmarches-reborn.css, so this one  \\
+// keeps only the font section. Keep it last so it  \\
+// wins on fonts.                                   \\
+//==================================================\\
+*/
+
+/*
+//==================================================\\
+//                OpenDyslexic font                 \\
+// Loads OpenDyslexic from a CDN for devices that   \\
+// don't have it installed, then makes it the body  \\
+// font. Headings are left to Calligraphic          \\
+// Headings V2.                                     \\
+//==================================================\\
+*/
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/files/opendyslexic-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/files/opendyslexic-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/files/opendyslexic-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  /* local nerd font first, web copy as backup */
+  --font-sans: "OpenDyslexic Nerd Font", "OpenDyslexic Nerd Font Propo",
+    "OpenDyslexic", sans-serif;
+  --default-font-family: var(--font-sans);
+}
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-sans);
+}
