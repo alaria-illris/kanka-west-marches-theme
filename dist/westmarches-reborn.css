@@ -1,0 +1,443 @@
+/*
+//==================================================\\
+//                WestMarches Reborn                \\
+// A Kanka v4 rebuild of MisterHims's 2022          \\
+// WestMarches dark theme. Sets no fonts on         \\
+// purpose: OpenDyslexic and Calligraphic Headings  \\
+// V2 own those. UNVERIFIED rules need a check.     \\
+//==================================================\\
+*/
+
+/*
+//==================================================\\
+//                     Palette                      \\
+// Every WestMarches colour and image in one place. \\
+// Swap --wm-background-image to change the page    \\
+// background.                                      \\
+//==================================================\\
+*/
+:root {
+  --wm-tonic: #5B2E27;             /* dark red accent */
+  --wm-tonic-light: #75352c;
+  --wm-bg: #141a24;
+  --wm-bg-dark: #151B22;
+  --wm-bg-light: #1e2630;
+  --wm-soft: #282c33;              /* grey panels and borders */
+  --wm-scrollbar: #121822;
+  --wm-text: #afafb9;
+  --wm-text-light: #fff5f5;
+  --wm-link: #97b9c9;
+  --wm-link-hover: #fff5f5;
+
+  /* hotlinked from campaign 92778, private use only */
+  --wm-background-image: url("https://cdn-ugc.kanka.io/campaigns/92778/d10c3454-f136-4692-99f1-a9e1267ba856.jpg");
+  --wm-sidebar-texture: url("https://cdn-ugc.kanka.io/campaigns/92778/5804ee63-e99a-4b77-9211-e73172d0cfc4.webp");
+  --wm-sidebar-underline: url("https://cdn-ugc.kanka.io/campaigns/92778/91074f70-04e8-4b5d-97f5-3ecb1eed81b0.webp");
+}
+
+/*
+//==================================================\\
+//                 Kanka variables                  \\
+// Points Kanka's own colour variables at the       \\
+// palette, so most of the UI goes dark without     \\
+// per-element rules. Kanka keeps its defaults in a \\
+// CSS layer, so these plain rules win.             \\
+//==================================================\\
+*/
+:root {
+  /* hsl triplets, kanka wraps them in hsl(var(--x) / alpha) */
+  --b1: 212 24% 11%;               /* dark bg: boxes, inputs, modals */
+  --b2: 213 23% 15%;               /* light bg */
+  --b3: 218 12% 18%;               /* soft */
+  --bc: 240 7% 71%;                /* main text */
+  --p: 199 32% 69%;                /* link blue */
+  --pf: 0 100% 98%;
+  --pc: 212 24% 11%;
+  --a: 8 40% 25%;                  /* tonic */
+  --af: 7 45% 32%;                 /* light tonic */
+  --ac: 0 100% 98%;
+  --n: 218 12% 18%;
+  --nf: 212 24% 11%;
+  --nc: 240 7% 71%;
+  --wa: 8 40% 25%;                 /* warnings go tonic red */
+  --wac: 0 100% 98%;
+  --si: 212 24% 11%;               /* sidebar */
+  --sif: 218 12% 18%;
+  --sic: 0 100% 98%;
+
+  /* named hooks kanka still reads */
+  --body-background: var(--wm-bg);
+  --body-text: var(--wm-text);
+  --content-wrapper-background: transparent;
+  --link-text: var(--wm-link);
+  --link-focus: var(--wm-link-hover);
+  --header-text: var(--wm-text);
+  --box-background: var(--wm-bg-dark);
+  --box-header-background: transparent;
+  --sidebar-background: var(--wm-bg-dark);
+  --sidebar-text: var(--wm-text-light);
+  --sidebar-section-background: var(--wm-bg-dark);
+  --dashboard-preview-gradient: var(--wm-bg-dark);
+  --tinymce-background: var(--wm-bg-dark);
+  --tinymce-input-background: var(--wm-bg-dark);
+  --tinymce-input-border: var(--wm-soft);
+  --tinymce-input-text: var(--wm-text);
+  --leaflet-popup-background: var(--wm-bg-dark);
+  --leaflet-popup-text: var(--wm-text-light);
+}
+
+/*
+//==================================================\\
+//                    Background                    \\
+// Puts the landscape image behind the whole page,  \\
+// fixed while scrolling, and clears the content    \\
+// and footer backgrounds so it shows through.      \\
+//==================================================\\
+*/
+#app.wrapper {
+  background: var(--wm-background-image) right bottom / cover no-repeat fixed;
+}
+
+.content-wrapper,
+.main-footer {
+  background: none;
+}
+
+/*
+//==================================================\\
+//                   Left sidebar                   \\
+// Dark gradient and shadow on the menu panel, the  \\
+// stone texture behind each top-level item, and    \\
+// the gold underline on hovered or active          \\
+// sub-items. Kanka already scrolls this panel.     \\
+//==================================================\\
+*/
+.main-sidebar > .sidebar {
+  background: linear-gradient(180deg, rgb(19 25 35) 0%, var(--wm-bg-dark) 10%, var(--wm-bg-dark) 80%, rgb(0 0 0 / 0.2) 100%);
+  box-shadow: 2px 2px 5px 0 rgb(28 28 38 / 50%);
+  scrollbar-color: var(--wm-scrollbar) transparent;
+}
+
+/* :not() lifts this over kanka's li.active > a and hover rules */
+.main-sidebar .sidebar-menu > li:not(.section-dashboard) > a {
+  background: var(--wm-sidebar-texture) center / 264px 53px;
+}
+
+/* UNVERIFIED: dashboard item class is section-dashboard */
+.main-sidebar .sidebar-menu > li.section-dashboard > a:hover,
+.main-sidebar .sidebar-menu > li.section-dashboard.active > a,
+.main-sidebar .sidebar-submenu > li > a:hover,
+.main-sidebar .sidebar-submenu > li.active > a {
+  background: var(--wm-sidebar-underline) no-repeat left 36px bottom 4px;
+  box-shadow: none;
+}
+
+/* UNVERIFIED: the old sidebar "add entity" button is gone, this is the header one */
+.quick-creator-button {
+  background-color: var(--wm-tonic);
+  border-color: var(--wm-tonic);
+  color: var(--wm-text-light);
+}
+
+.quick-creator-button:hover {
+  background-color: var(--wm-tonic-light);
+  border-color: var(--wm-tonic-light);
+}
+
+/*
+//==================================================\\
+//        Boxes, tables, buttons, and alerts        \\
+// Red underline on table headings, a softer row    \\
+// hover, tonic-red buttons inside boxes, and       \\
+// tonic-red warning and danger badges and alerts.  \\
+//==================================================\\
+*/
+.table thead th {
+  border-bottom: 2px solid var(--wm-tonic);
+}
+
+/* UNVERIFIED: kanka may not add a row hover at all */
+.table tbody tr:hover {
+  background-color: var(--wm-soft);
+}
+
+.table tbody td > a {
+  font-size: 14px;
+}
+
+:is(.bg-box, .box, .panel) .btn2:is(.btn-primary, .btn-warning):not(.btn-outline) {
+  background-color: var(--wm-tonic);
+  border-color: var(--wm-tonic);
+  color: var(--wm-text-light);
+}
+
+:is(.bg-box, .box, .panel) .btn2:is(.btn-primary, .btn-warning):not(.btn-outline):hover {
+  background-color: var(--wm-tonic-light);
+  border-color: var(--wm-tonic-light);
+  text-shadow: none;
+}
+
+.alert-warning,
+.alert-error {
+  --alert-bg: var(--wm-tonic);
+  color: var(--wm-text-light);
+}
+
+/* UNVERIFIED: badge colour class names */
+.badge-warning,
+.badge-error {
+  background-color: var(--wm-tonic);
+  border-color: var(--wm-tonic);
+  color: var(--wm-text-light);
+}
+
+/*
+//==================================================\\
+//                   Entity pages                   \\
+// Tonic-red markers on the active tab and entity   \\
+// menu item, brighter right-sidebar titles with    \\
+// separators, link glow, and dim muted text.       \\
+//==================================================\\
+*/
+.nav-tabs > li.active > a {
+  box-shadow: inset 0 2px 0 var(--wm-tonic);
+}
+
+/* the menu is a row now, so the marker sits underneath */
+.entity-menu > li.active {
+  box-shadow: inset 0 -2px 0 var(--wm-tonic);
+}
+
+.entity-content a:hover,
+.entity-submenu a:hover,
+.entity-sidebar a:hover {
+  color: var(--wm-link-hover);
+  text-shadow: 0 0 8px red;
+}
+
+/* the title text sits in a span with tailwind's text-xs */
+.entity-sidebar .sidebar-section-title,
+.entity-sidebar .sidebar-section-title .text-xs:not(.shrink-0) {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06rem;
+  color: var(--wm-text-light);
+}
+
+/* UNVERIFIED: only checked against the profile section */
+.entity-sidebar .sidebar-elements > div > :not(:last-child) {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--wm-soft);
+}
+
+.text-muted {
+  color: var(--wm-text);
+  opacity: 0.5;
+}
+
+/*
+//==================================================\\
+//                Forms and editing                 \\
+// Dark inputs with light text, link-blue           \\
+// checkboxes, the CSS editor on the light          \\
+// background, and the permissions, reorder, and    \\
+// attribute lock screens in the dark palette.      \\
+//==================================================\\
+*/
+input,
+textarea,
+select,
+.form-control,
+.ts-control {
+  background-color: var(--wm-bg-light);
+  border-color: var(--wm-soft);
+  color: var(--wm-text-light);
+}
+
+input[type="checkbox"],
+input[type="file"] {
+  accent-color: var(--wm-link);
+}
+
+/* UNVERIFIED: tom select placeholder */
+.ts-control input::placeholder {
+  color: var(--wm-text-light);
+}
+
+.campaign-style-editor .cm-editor,
+.campaign-style-editor .cm-gutters {
+  background-color: var(--wm-bg-light);
+}
+
+#crud_permissions strong {
+  color: var(--wm-text-light);
+}
+
+#crud_permissions hr {
+  border-color: var(--wm-soft);
+}
+
+.element-live-reorder .element {
+  background-color: var(--wm-soft);
+}
+
+/* UNVERIFIED: attribute lock icon name in kanka v4 */
+.entity-attributes :is(.fa-unlock-keyhole, .fa-lock-keyhole) {
+  color: var(--wm-text);
+}
+
+.entity-attributes :is(.fa-unlock-keyhole, .fa-lock-keyhole):hover {
+  color: var(--wm-link-hover);
+}
+
+/*
+//==================================================\\
+//                 Calendar colours                 \\
+// Today in light tonic red, named weeks in soft    \\
+// grey, and default (uncoloured) events dark.      \\
+//==================================================\\
+*/
+table.calendar td.today {
+  background-color: var(--wm-tonic-light);
+}
+
+.bg-week {
+  background-color: var(--wm-soft);
+}
+
+/* kanka's .bg-gray uses !important, so this has to as well */
+.calendar-event-block.bg-gray {
+  background-color: var(--wm-bg-dark) !important;
+}
+
+/*
+//==================================================\\
+//               Square calendar days               \\
+// Makes each day cell square in both the monthly   \\
+// and yearly views. Busy days scroll instead of    \\
+// stretching the row.                              \\
+//==================================================\\
+*/
+table.calendar td {
+  height: auto;
+}
+
+table.calendar td > div.flex-col {
+  aspect-ratio: 1 / 1;
+  overflow-y: auto;
+}
+
+/*
+//==================================================\\
+//             Yearly view: month boxes             \\
+// Only matches the yearly view (10+ rows). Turns   \\
+// the one long table into stacked boxes, one per   \\
+// month. Assumes 28-day months, no named weeks,    \\
+// and a start offset of 0.                         \\
+//==================================================\\
+*/
+.bg-box:has(> table.calendar:has(> tbody > tr:nth-child(10))) {
+  background: transparent;
+  box-shadow: none;
+}
+
+table.calendar:has(> tbody > tr:nth-child(10)),
+table.calendar:has(> tbody > tr:nth-child(10)) > thead,
+table.calendar:has(> tbody > tr:nth-child(10)) > tbody {
+  display: block;
+  background: transparent;
+}
+
+table.calendar:has(> tbody > tr:nth-child(10)) tr {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+}
+
+table.calendar:has(> tbody > tr:nth-child(10)) td,
+table.calendar:has(> tbody > tr:nth-child(10)) th {
+  display: block;
+  min-width: 0;
+}
+
+table.calendar:has(> tbody > tr:nth-child(10)) > tbody > tr:first-child {
+  display: none; /* empty row kanka opens the table with */
+}
+
+/* !important beats kanka's striped rows; :not(.today) keeps today red */
+table.calendar:has(> tbody > tr:nth-child(10)) > tbody > tr > td:not(.today) {
+  background-color: var(--wm-bg-dark) !important;
+}
+
+/* first week of each month: box top + room for the title bar */
+table.calendar:has(> tbody > tr:nth-child(10)) > tbody > tr:nth-child(4n + 2) {
+  margin-top: 2rem;
+  padding-top: 3rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-color: var(--wm-bg-dark);
+}
+
+/* last week of each month: box bottom */
+table.calendar:has(> tbody > tr:nth-child(10)) > tbody > tr:nth-child(4n + 5) {
+  border-radius: 0 0 0.75rem 0.75rem;
+  overflow: hidden;
+}
+
+/*
+//==================================================\\
+//          Yearly view: month title bars           \\
+// Moves the month name Kanka prints on day 1 up    \\
+// into a bar across the top of that month's box,   \\
+// styled like an H3 with the box-header red line.  \\
+//==================================================\\
+*/
+table.calendar:has(> tbody > tr:nth-child(10)) td .month-name {
+  display: block !important; /* kanka hides it on small screens */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rem;
+  padding: 0 1rem;
+  line-height: 3rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--wm-text-light);
+  border-bottom: 2px solid var(--wm-tonic);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background-color: var(--wm-bg-light);
+}
+
+/*
+//==================================================\\
+//             Dashboard and map widget             \\
+// Less padding on an imaged dashboard header and a \\
+// dark background behind map widgets.              \\
+//==================================================\\
+*/
+.campaign-header.campaign-imaged-header {
+  padding: 40px;
+}
+
+.campaign-header.campaign-imaged-header .campaign-header-content {
+  margin-top: 0;
+}
+
+.widget-map .map {
+  background-color: var(--wm-bg-dark);
+}
+
+/*
+//==================================================\\
+//              Other dark components               \\
+// Pagination hover in the WestMarches greys.       \\
+// Modals, dropdowns, popovers, map popups, and the \\
+// editor get dark from the variables above.        \\
+//==================================================\\
+*/
+.pagination > li > a:hover,
+.pagination > li > a:focus {
+  color: var(--wm-text-light);
+  background-color: var(--wm-soft);
+}
