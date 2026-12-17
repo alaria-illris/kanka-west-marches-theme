@@ -23,8 +23,8 @@ There's no build step. Edit `dist/westmarches-reborn.css` directly.
   blue links), applied mostly by re-pointing Kanka's own colour variables.
 - **Background:** the Concept-Cube "Fantasy Landscape V" image behind the whole page,
   fixed while scrolling.
-- **Left sidebar:** a dark gradient and shadow, the stone texture behind each top-level
-  item, and the gold underline on hovered or active sub-items.
+- **Left sidebar:** a dark gradient and shadow, the stone texture behind each section
+  heading, and the gold underline on hovered or active items.
 - **Tables and buttons:** a red underline under table headings, a softer row hover,
   tonic red buttons inside boxes, and tonic red warning and danger alerts and badges.
 - **Entity pages:** red markers on the active tab and entity menu item, brighter
@@ -82,8 +82,9 @@ To change the background, edit `--wm-background-image` near the top of the theme
 The theme marks these rules `/* UNVERIFIED */`, because the selectors couldn't be
 confirmed in Kanka's source:
 
-1. **Dashboard sidebar item:** the underline on the Dashboard link assumes its class is
-   `section-dashboard`.
+1. **Title strips:** the campaign name in the sidebar header and the right-sidebar
+   section titles (Pins, Profile, and History) are forced transparent. No Kanka or theme
+   rule was found that paints them, so if a strip remains, another style is causing it.
 2. **Quick-create button:** `.quick-creator-button` in the header, standing in for the
    old sidebar button.
 3. **Table row hover:** `.table tbody tr:hover`. Kanka may not add a row hover at all.

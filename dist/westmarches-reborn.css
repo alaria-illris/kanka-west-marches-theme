@@ -107,7 +107,7 @@
 //==================================================\\
 //                   Left sidebar                   \\
 // Dark gradient and shadow on the menu panel, the  \\
-// stone texture behind each top-level item, and    \\
+// stone texture behind each section heading, and   \\
 // the gold underline on hovered or active          \\
 // sub-items. Kanka already scrolls this panel.     \\
 //==================================================\\
@@ -118,18 +118,23 @@
   scrollbar-color: var(--wm-scrollbar) transparent;
 }
 
-/* :not() lifts this over kanka's li.active > a and hover rules */
-.main-sidebar .sidebar-menu > li:not(.section-dashboard) > a {
+/* section headings: a link (bookmarks) or a plain div (world, game, ...) */
+.main-sidebar .sidebar-menu > .sidebar-v2-section > :is(a, div):first-child {
   background: var(--wm-sidebar-texture) center / 264px 53px;
 }
 
-/* UNVERIFIED: dashboard item class is section-dashboard */
-.main-sidebar .sidebar-menu > li.section-dashboard > a:hover,
-.main-sidebar .sidebar-menu > li.section-dashboard.active > a,
-.main-sidebar .sidebar-submenu > li > a:hover,
-.main-sidebar .sidebar-submenu > li.active > a {
+/* covers dashboard and sub-items; beats kanka's li.active > a */
+.main-sidebar .sidebar-menu .sidebar-v2-item > a:hover,
+.main-sidebar .sidebar-menu .sidebar-v2-item.active > a {
   background: var(--wm-sidebar-underline) no-repeat left 36px bottom 4px;
   box-shadow: none;
+}
+
+/* UNVERIFIED: no theme rule paints these, so this forces them clear */
+.sidebar-campaign .campaign-head button,
+.sidebar-section-title,
+.sidebar-section-title > button {
+  background: transparent;
 }
 
 /* UNVERIFIED: the old sidebar "add entity" button is gone, this is the header one */
