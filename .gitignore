@@ -9,7 +9,6 @@ Thumbs.db
 .sublime-project
 .sublime-workspace
 *.iml
-dist/
 build/
 .next/
 out/
@@ -17,3 +16,6 @@ out/
 .coverage
 .claude/
 CLAUDE.md
+
+# deliverables, overrides the global dist/ ignore
+!dist/
